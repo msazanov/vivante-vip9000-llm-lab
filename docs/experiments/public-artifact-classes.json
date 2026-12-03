@@ -51,6 +51,11 @@
   ],
   "safe_source_policy": [
     {
+      "glob": "benchmarks/results/e057-vikhr-a733-cpu-loadtypes/summary.json",
+      "reason": "existing E057 CPU timing and provenance metadata, not a model or an executable artifact",
+      "provenance": "E057 evidence at fb46c5837d3211a5228c9144b0dfbe7a861c9ae2"
+    },
+    {
       "glob": "README.md",
       "reason": "canonical repository orientation",
       "provenance": "repository-index canonical layer"

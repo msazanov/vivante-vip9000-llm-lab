@@ -16,7 +16,8 @@ the exact branch/commit pointer to inspect the original evidence.
 | E044 screen/reset report | Registry E044 and current-best boundary | Keep screen `1.018629 tok/s` bounded; never promote after reset-before-quality. |
 | E049d-v2 PMU summary | Registry E049d-v2 and current-best boundary | Keep `1.11698354 tok/s` diagnostic-only and non-end-to-end. |
 | E049 NSI calibration v4 | Registry E049-nsi and `codex/e049-nsi-calibration@c8b7e2696c8f5df89d752dd41e55a5855354cca0` | Keep v4 fits bounded as inconclusive/low; they do not establish MB/s or memory saturation. |
-| E055 active worktree | Registry E055 and branch inventory | Point-in-time snapshot only; the live branch may advance. Do not modify or import its ongoing raw work. |
+| E054 and E055 later microgates | Registry E054-microgate and E055-microgate | Preserve the earlier planning rows and original refs; do not treat bounded operator probes as full-model runs. |
+| E058-E061 wake/TTS and overlapping GigaAM numbers | [Speech map](speech.md) and suffixed registry IDs | Keep hardware/compiler/quality boundaries, external reports, and raw branches separate. |
 
 ## Pointer format
 

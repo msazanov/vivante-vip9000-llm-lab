@@ -1,13 +1,8 @@
 {
   "schema": "repository-branch-inventory/v1",
   "repository": "msazanov/vivante-vip9000-llm-lab",
-  "source": "origin ls-remote point-in-time snapshot captured 2026-08-14; live branches may advance",
+  "source": "origin remote-tracking heads from fresh clone; point-in-time snapshot captured 2026-12-03 before the knowledge-base branch; live branches may advance",
   "branches": [
-    {
-      "branch": "main",
-      "commit": "426d1467563da211f9621cc2692ec25cf065880d",
-      "role": "historical baseline and original E001/E002 research track"
-    },
     {
       "branch": "codex/e022-fused-q1",
       "commit": "d5ac6d0a4570b0a5cab761a2f5afd046baaa67a4",
@@ -46,17 +41,52 @@
     {
       "branch": "codex/e054-a76-q1-multiversion",
       "commit": "9ac72e4e7486d85b427ae93d73dcb2ed5ddee8c0",
-      "role": "A76 Q1 multiversion hypothesis"
+      "role": "E054 bounded rejection of A76 multiversion"
     },
     {
       "branch": "codex/e055-q1-hot-cold",
-      "commit": "51d1c1cfd3d2e963344e79dc11719c278b234569",
-      "role": "ongoing E055 Q1 hot/cold work; preserve untouched"
+      "commit": "55210cbc2bea99482985a978308364563214f935",
+      "role": "Historical work line; bounded E055 microgate at snapshot, no full-matrix promotion"
+    },
+    {
+      "branch": "codex/e058-wake-nbg-compile",
+      "commit": "0b761754cc195d4d3e0928ab959efb57d9a8bee0",
+      "role": "Wake embedding NBG compile, runtime corrections and streaming comparison"
+    },
+    {
+      "branch": "codex/e059-rawb-fullnpu",
+      "commit": "aa0422c8b1f066f443f9ad4f2d5d8cf28bdf3321",
+      "role": "Raw-waveform wake v2: runtime worked, quality and parity failed"
+    },
+    {
+      "branch": "codex/e060-rawb-v6next",
+      "commit": "f382915ce8e609efc0544996ea8876bee3cd1615",
+      "role": "Raw-waveform wake v6: bounded proxy validation; not a deployed result"
+    },
+    {
+      "branch": "codex/e061-supertonic3-npu",
+      "commit": "6f8c4a3216e7778de1baa88cf2986ef8116e1f6a",
+      "role": "Supertonic 3 CPU/NPU hybrid TTS and compiler lessons"
     },
     {
       "branch": "codex/profiling-foundation",
       "commit": "c071476773ad0f7fc499b6a39270a98bc1e25878",
       "role": "requested canonical-layer foundation anchor"
+    },
+    {
+      "branch": "codex/repository-index",
+      "commit": "1e9ada38e03827a01f6afcf1baec5a0b29869cc0",
+      "role": "Historical predecessor of main; no separate evidence lane"
+    },
+    {
+      "branch": "exp/gigaam-ctc-probe",
+      "commit": "baca22097176966949cc3589413b399a5f5bab26",
+      "role": "GigaAM CTC compiler probe, target CPU baseline and partial v3 run"
+    },
+    {
+      "branch": "main",
+      "commit": "c5c98ecb7e616d3c6a19286d0b15ce35d9695865",
+      "role": "Canonical index and CPU screens E056/E057"
     }
   ]
 }

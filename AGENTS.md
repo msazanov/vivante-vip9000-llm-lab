@@ -3,10 +3,10 @@
 This repository is a hardware research lab, not a collection of informal
 benchmarks. The primary objective is a qualified full Bonsai decode result
 above 1 tok/s on the A733 target while preserving deterministic quality and
-safe, reproducible operation. Begin with [README.md](README.md), then read the
-[objective](docs/objective.md), [hardware facts](docs/hardware/a733.md),
-[profiling contract](docs/profiling/profiling-contract.md), and
-[experiment registry](docs/experiments/registry.json).
+safe, reproducible operation. Begin with the [knowledge base](docs/index.md)
+on `main`. Pick the relevant workstream before opening branches. Use the
+[experiment registry](docs/experiments/registry.json) for immutable evidence
+and the [profiling contract](docs/profiling/profiling-contract.md) for new runs.
 
 ## Non-negotiable rules
 
@@ -46,7 +46,10 @@ safe, reproducible operation. Begin with [README.md](README.md), then read the
 - Create or update a design before changing architecture; use TDD for tooling
   and behavior changes.
 - Work in an isolated branch/worktree. Preserve all existing experiment
-  branches, especially the ongoing `codex/e055-q1-hot-cold` work.
+  refs and raw evidence. Do not copy whole legacy trees into the index.
+- Use the full canonical experiment ID, including its lane suffix when a
+  source number is reused. Keep third-party reports separate from target
+  evidence; never turn an external smoke test into a local benchmark.
 - Run focused tests first, then the relevant full suite. Do not hide baseline
   failures or claim a green suite without fresh command output.
 - Commit and push only the intended canonical files. Record the exact branch,
@@ -56,6 +59,9 @@ safe, reproducible operation. Begin with [README.md](README.md), then read the
 
 | Path | Purpose |
 |---|---|
+| `docs/index.md` | Task-oriented landing page for agents |
+| `docs/experiments/speech.md` | Wake word, ASR, and TTS results and boundaries |
+| `docs/npu/a733-model-deployment.md` | Compiler/runtime routes and external reproduction |
 | `docs/objective.md` | Objective, KPI hierarchy, and success criteria |
 | `docs/hardware/a733.md` | Evidence-classed SoC and memory facts |
 | `docs/hardware/orange-pi-zero-3w.md` | Target-board identity and read-only observations |
