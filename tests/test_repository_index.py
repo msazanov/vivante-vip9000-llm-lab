@@ -112,6 +112,27 @@ def test_registry_rows_have_exact_provenance() -> None:
         assert row["evidence"], row["id"]
 
 
+def test_current_workstreams_keep_distinct_ids_and_bounded_claims() -> None:
+    registry = json.loads((ROOT / "docs/experiments/registry.json").read_text())
+    rows = {row["id"]: row for row in registry["experiments"]}
+    expected = {
+        "E054-microgate": "codex/e054-a76-q1-multiversion",
+        "E055-microgate": "codex/e055-q1-hot-cold",
+        "E058-wake": "codex/e058-wake-nbg-compile",
+        "E059-wake": "codex/e059-rawb-fullnpu",
+        "E060-wake": "codex/e060-rawb-v6next",
+        "E061-tts": "codex/e061-supertonic3-npu",
+        **{f"E{number:03}-gigaam": "exp/gigaam-ctc-probe" for number in (58, 59, 60)},
+    }
+    for experiment_id, branch in expected.items():
+        row = rows[experiment_id]
+        assert row["branch"] == branch
+        assert row["status"] in {"diagnostic", "rejected"}
+        assert not any(row[key] for key in ("is_current_best", "end_to_end", "optimization_claim"))
+    assert "CPU provider only" in rows["E059-gigaam"]["notes"]
+    assert "hardcoded model path" in rows["E058-wake"]["notes"]
+
+
 def test_every_inventoried_experiment_directory_is_indexed() -> None:
     assert check_experiment_coverage(ROOT) == []
 
@@ -135,7 +156,9 @@ def test_branch_inventory_is_complete_and_does_not_touch_e055() -> None:
     names = {row["branch"] for row in inventory["branches"]}
     assert "codex/profiling-foundation" in names
     assert "codex/e055-q1-hot-cold" in names
-    assert "codex/repository-index" not in names
+    assert "codex/repository-index" in names  # historical predecessor, not an active lane
+    assert "exp/gigaam-ctc-probe" in names
+    assert "codex/e061-supertonic3-npu" in names
     assert all(row["commit"] != "51d1c1cfd3d2e963344e79dc11719c278b234569" for row in inventory["branches"] if row["branch"] != "codex/e055-q1-hot-cold")
 
 

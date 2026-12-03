@@ -56,6 +56,9 @@ The next useful capability experiment is a small fused graph:
 
 ## Evidence pointers
 
+- [A733 model deployment routes and external YOLO11 example](a733-model-deployment.md)
+- [Lab speech evidence: wake, ASR, and TTS](../experiments/speech.md)
+
 - [Target capability probe](../evidence/vip9000-next-capability-probe-2026-08-09.md)
 - [Target VIPLite phase profile](../evidence/vip9000-phase-profile-2026-08-10.md)
 - [Packed Q1 EVIS result](../evidence/q1-vip9000-evis-bonsai-2026-08-11.md)

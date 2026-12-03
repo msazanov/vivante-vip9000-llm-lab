@@ -1,7 +1,7 @@
 {
  "schema": "repository-experiment-registry/v1",
  "repository": "msazanov/vivante-vip9000-llm-lab",
- "generated_from": "remote branch inventory captured 2026-08-14; raw payloads remain on their authoritative refs",
+ "generated_from": "Canonical synthesis of local records and immutable branch evidence; branch heads audited 2026-12-03; raw payloads remain on their authoritative refs",
  "experiments": [
   {
    "id": "E001",
@@ -877,7 +877,7 @@
     }
    ],
    "metric": {},
-   "notes": "No qualified target result is imported into the canonical layer.",
+   "notes": "No qualified target result is imported into the canonical layer. Historical plan; see E054-microgate for the bounded target outcome.",
    "is_current_best": false,
    "end_to_end": false,
    "optimization_claim": false
@@ -898,7 +898,7 @@
     }
    ],
    "metric": {},
-   "notes": "Point-in-time snapshot of ongoing E055 work on its own branch; the live branch may advance and must be re-inventoried before any registry promotion.",
+   "notes": "Point-in-time snapshot of ongoing E055 work on its own branch; the live branch may advance and must be re-inventoried before any registry promotion. Historical plan; see E055-microgate for the bounded target outcome.",
    "is_current_best": false,
    "end_to_end": false,
    "optimization_claim": false
@@ -959,6 +959,246 @@
    "notes": "Key finding: 8-core decode is ~4.7x slower than 2xA76-only on this SoC (A55 stragglers). Governor performance made no material decode difference. Two spontaneous reboots under load recorded with unverified cause. Not current-best, not an optimization claim; E056 remains the repeated-means methodology reference.",
    "is_current_best": false,
    "end_to_end": true,
+   "optimization_claim": false
+  },
+  {
+   "id": "E054-microgate",
+   "title": "A76 Q1 multiversion target microgate",
+   "status": "rejected",
+   "claim_class": "operator",
+   "branch": "codex/e054-a76-q1-multiversion",
+   "commit": "9ac72e4e7486d85b427ae93d73dcb2ed5ddee8c0",
+   "evidence": [
+    {
+     "kind": "branch_pointer",
+     "path": "experiments/E054-a76-q1-multiversion/README.md",
+     "ref": "codex/e054-a76-q1-multiversion@9ac72e4e7486d85b427ae93d73dcb2ed5ddee8c0",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    }
+   ],
+   "metric": {
+    "microgate_median_gain_percent": 0.542496,
+    "pairs": 5
+   },
+   "notes": "Verified on target: five paired runs; median gain 0.542496% against a 12% gate despite bitwise parity. No full-model run.",
+   "is_current_best": false,
+   "end_to_end": false,
+   "optimization_claim": false
+  },
+  {
+   "id": "E055-microgate",
+   "title": "Q1 hot/cold bounded target microgate",
+   "status": "diagnostic",
+   "claim_class": "diagnostic",
+   "branch": "codex/e055-q1-hot-cold",
+   "commit": "55210cbc2bea99482985a978308364563214f935",
+   "evidence": [
+    {
+     "kind": "branch_pointer",
+     "path": "experiments/E055-q1-hot-cold/README.md",
+     "ref": "codex/e055-q1-hot-cold@55210cbc2bea99482985a978308364563214f935",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    },
+    {
+     "kind": "branch_pointer",
+     "path": "experiments/E055-q1-hot-cold/results/e055a-direct-native-rerun2-o3-core-20260814t173636z/README.md",
+     "ref": "codex/e055-q1-hot-cold@55210cbc2bea99482985a978308364563214f935",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    }
+   ],
+   "metric": {
+    "qualified_samples": 20,
+    "required_samples": 1260
+   },
+   "notes": "Verified on target: corrected direct run qualified 20 samples, one of 126 phase cells. No model or NPU workload; full-matrix promotion not earned.",
+   "is_current_best": false,
+   "end_to_end": false,
+   "optimization_claim": false
+  },
+  {
+   "id": "E058-wake",
+   "title": "Wake embedding NBG compile and corrections",
+   "status": "diagnostic",
+   "claim_class": "diagnostic",
+   "branch": "codex/e058-wake-nbg-compile",
+   "commit": "0b761754cc195d4d3e0928ab959efb57d9a8bee0",
+   "evidence": [
+    {
+     "kind": "branch_pointer",
+     "path": "docs/experiments/e058-wake-glasha-nbg-compile.md",
+     "ref": "codex/e058-wake-nbg-compile@0b761754cc195d4d3e0928ab959efb57d9a8bee0",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    },
+    {
+     "kind": "branch_pointer",
+     "path": "benchmarks/results/e058-wake-glasha-nbg-compile/summary.json",
+     "ref": "codex/e058-wake-nbg-compile@0b761754cc195d4d3e0928ab959efb57d9a8bee0",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    }
+   ],
+   "metric": {},
+   "notes": "Tooling and target record: static embedding compiled and ran after the runtime correction. The first MaxPool diagnosis was invalidated; a hardcoded model path invalidated the recalibration comparison. Read corrections before reusing any recipe.",
+   "is_current_best": false,
+   "end_to_end": false,
+   "optimization_claim": false
+  },
+  {
+   "id": "E059-wake",
+   "title": "Raw-waveform wake v2 NPU path and failed gates",
+   "status": "diagnostic",
+   "claim_class": "diagnostic",
+   "branch": "codex/e059-rawb-fullnpu",
+   "commit": "aa0422c8b1f066f443f9ad4f2d5d8cf28bdf3321",
+   "evidence": [
+    {
+     "kind": "branch_pointer",
+     "path": "docs/experiments/e059-rawb-fullnpu-night.md",
+     "ref": "codex/e059-rawb-fullnpu@aa0422c8b1f066f443f9ad4f2d5d8cf28bdf3321",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    }
+   ],
+   "metric": {},
+   "notes": "Verified on target and in tooling: resident NBG ran, but task false alarms and INT8 parity failed. Retain as negative evidence, not a deployment recipe.",
+   "is_current_best": false,
+   "end_to_end": false,
+   "optimization_claim": false
+  },
+  {
+   "id": "E060-wake",
+   "title": "Raw-waveform wake v6-next bounded proxy",
+   "status": "diagnostic",
+   "claim_class": "diagnostic",
+   "branch": "codex/e060-rawb-v6next",
+   "commit": "f382915ce8e609efc0544996ea8876bee3cd1615",
+   "evidence": [
+    {
+     "kind": "branch_pointer",
+     "path": "docs/experiments/e060-rawb-v6next-gates-passed.md",
+     "ref": "codex/e060-rawb-v6next@f382915ce8e609efc0544996ea8876bee3cd1615",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    }
+   ],
+   "metric": {
+    "resident_graph_mean_ms": 0.45,
+    "parity_windows": 16,
+    "parity_cosine_mean": 0.9999
+   },
+   "notes": "Verified on target and in tooling: 0.45 ms mean for the resident NBG; 16-window CPU/NPU parity cosine mean 0.9999. Zero false alarms in the 30-minute realistic proxy at the recorded threshold does not establish a production rate; dense speech remains a failure mode.",
+   "is_current_best": false,
+   "end_to_end": false,
+   "optimization_claim": false
+  },
+  {
+   "id": "E061-tts",
+   "title": "Supertonic 3 hybrid VIP9000 offload",
+   "status": "diagnostic",
+   "claim_class": "diagnostic",
+   "branch": "codex/e061-supertonic3-npu",
+   "commit": "6f8c4a3216e7778de1baa88cf2986ef8116e1f6a",
+   "evidence": [
+    {
+     "kind": "branch_pointer",
+     "path": "docs/experiments/e061-supertonic3-npu-offload.md",
+     "ref": "codex/e061-supertonic3-npu@6f8c4a3216e7778de1baa88cf2986ef8116e1f6a",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    },
+    {
+     "kind": "branch_pointer",
+     "path": "benchmarks/results/e061-supertonic3-npu-offload/summary.json",
+     "ref": "codex/e061-supertonic3-npu@6f8c4a3216e7778de1baa88cf2986ef8116e1f6a",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    }
+   ],
+   "metric": {},
+   "notes": "Verified on target and in tooling: CPU frontend plus resident NPU estimator and vocoder; 0.658-0.659 s wall time and waveform cosine 0.9970-0.9979 for two utterances at eight steps. Bounded TTS evidence, not Bonsai or broad speech quality.",
+   "is_current_best": false,
+   "end_to_end": false,
+   "optimization_claim": false
+  },
+  {
+   "id": "E058-gigaam",
+   "title": "GigaAM CTC host and Acuity import probe",
+   "status": "diagnostic",
+   "claim_class": "diagnostic",
+   "branch": "exp/gigaam-ctc-probe",
+   "commit": "baca22097176966949cc3589413b399a5f5bab26",
+   "evidence": [
+    {
+     "kind": "branch_pointer",
+     "path": "docs/experiments/e058-gigaam-ctc-vip9000-probe.md",
+     "ref": "exp/gigaam-ctc-probe@baca22097176966949cc3589413b399a5f5bab26",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    },
+    {
+     "kind": "branch_pointer",
+     "path": "benchmarks/results/gigaam-ctc-acuity-import-001/summary.json",
+     "ref": "exp/gigaam-ctc-probe@baca22097176966949cc3589413b399a5f5bab26",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    }
+   ],
+   "metric": {},
+   "notes": "Verified in supplied tooling: host CPU baselines and importer failures for examined dynamic-quant graph variants. Static-shape substitution alone did not fix import. No NPU execution.",
+   "is_current_best": false,
+   "end_to_end": false,
+   "optimization_claim": false
+  },
+  {
+   "id": "E059-gigaam",
+   "title": "GigaAM CTC target CPU baseline",
+   "status": "diagnostic",
+   "claim_class": "diagnostic",
+   "branch": "exp/gigaam-ctc-probe",
+   "commit": "baca22097176966949cc3589413b399a5f5bab26",
+   "evidence": [
+    {
+     "kind": "branch_pointer",
+     "path": "docs/experiments/e059-gigaam-ctc-a733-target.md",
+     "ref": "exp/gigaam-ctc-probe@baca22097176966949cc3589413b399a5f5bab26",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    },
+    {
+     "kind": "branch_pointer",
+     "path": "benchmarks/results/gigaam-ctc-a733-target-001/summary.json",
+     "ref": "exp/gigaam-ctc-probe@baca22097176966949cc3589413b399a5f5bab26",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    }
+   ],
+   "metric": {
+    "russian_fleurs_clips": 5,
+    "russian_fleurs_mean_normalized_wer": 0.0154
+   },
+   "notes": "Verified on target: two A76 threads, RTF 0.12-0.19 on recorded clips and mean normalized WER 0.0154 on five Russian FLEURS clips. Small corpus; CPU provider only. A reboot was recorded, cause not established.",
+   "is_current_best": false,
+   "end_to_end": false,
+   "optimization_claim": false
+  },
+  {
+   "id": "E060-gigaam",
+   "title": "GigaAM v3 aarch64 partial comparison",
+   "status": "diagnostic",
+   "claim_class": "diagnostic",
+   "branch": "exp/gigaam-ctc-probe",
+   "commit": "baca22097176966949cc3589413b399a5f5bab26",
+   "evidence": [
+    {
+     "kind": "branch_pointer",
+     "path": "docs/experiments/e060-aarch64-shootout-NOTES.md",
+     "ref": "exp/gigaam-ctc-probe@baca22097176966949cc3589413b399a5f5bab26",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    },
+    {
+     "kind": "branch_pointer",
+     "path": "benchmarks/results/v3int8-partial.jsonl",
+     "ref": "exp/gigaam-ctc-probe@baca22097176966949cc3589413b399a5f5bab26",
+     "note": "Immutable branch evidence; consult scope and protocol before comparing."
+    }
+   ],
+   "metric": {
+    "surviving_target_runs": 3
+   },
+   "notes": "Partial target evidence: three v3 INT8 CPU runs survived; the planned comparison did not complete, and the record reports a pause after multiple reboots. No reliable v3 winner, reboot diagnosis or NPU result.",
+   "is_current_best": false,
+   "end_to_end": false,
    "optimization_claim": false
   }
  ]

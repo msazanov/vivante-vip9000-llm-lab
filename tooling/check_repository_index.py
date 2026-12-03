@@ -58,7 +58,6 @@ IMMUTABLE_LEGACY_MARKDOWN: dict[str, str] = {
 }
 
 EXPECTED_BRANCHES = {
-    "main": "426d1467563da211f9621cc2692ec25cf065880d",
     "codex/e022-fused-q1": "d5ac6d0a4570b0a5cab761a2f5afd046baaa67a4",
     "codex/e023-ggml-q1-seam": "7a79466f7f65a67d64c0624eabf60d63652960b8",
     "codex/e047-hard-profiling": "203f3db5454ab99a4b39b2376d43a2ccfdca77f7",
@@ -67,8 +66,15 @@ EXPECTED_BRANCHES = {
     "codex/e049b-trace-analysis": "06a810c2f3330f51ec0a8d97de041c4fdde8a452",
     "codex/e049c-arm-pmu": "2b33f6fc03878fdd0f992d758efcecb71d3ae0d1",
     "codex/e054-a76-q1-multiversion": "9ac72e4e7486d85b427ae93d73dcb2ed5ddee8c0",
-    "codex/e055-q1-hot-cold": "51d1c1cfd3d2e963344e79dc11719c278b234569",
+    "codex/e055-q1-hot-cold": "55210cbc2bea99482985a978308364563214f935",
+    "codex/e058-wake-nbg-compile": "0b761754cc195d4d3e0928ab959efb57d9a8bee0",
+    "codex/e059-rawb-fullnpu": "aa0422c8b1f066f443f9ad4f2d5d8cf28bdf3321",
+    "codex/e060-rawb-v6next": "f382915ce8e609efc0544996ea8876bee3cd1615",
+    "codex/e061-supertonic3-npu": "6f8c4a3216e7778de1baa88cf2986ef8116e1f6a",
     "codex/profiling-foundation": "c071476773ad0f7fc499b6a39270a98bc1e25878",
+    "codex/repository-index": "1e9ada38e03827a01f6afcf1baec5a0b29869cc0",
+    "exp/gigaam-ctc-probe": "baca22097176966949cc3589413b399a5f5bab26",
+    "main": "c5c98ecb7e616d3c6a19286d0b15ce35d9695865",
 }
 
 # An inventoried directory may be excluded only by adding its exact name and
@@ -1034,8 +1040,8 @@ def check_branch_inventory(root: Path) -> list[str]:
     if "point-in-time snapshot" not in str(inventory.get("source", "")).lower():
         errors.append("branch inventory must identify a point-in-time snapshot")
     e055 = next((row for row in rows if isinstance(row, dict) and row.get("branch") == "codex/e055-q1-hot-cold"), None)
-    if e055 is None or "ongoing" not in str(e055.get("role", "")).lower():
-        errors.append("E055 inventory row must remain an ongoing-work snapshot caveat")
+    if e055 is None or "no full-matrix promotion" not in str(e055.get("role", "")).lower():
+        errors.append("E055 inventory row must retain the bounded microgate caveat")
     return errors
 
 

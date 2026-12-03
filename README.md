@@ -25,22 +25,12 @@ firmware/BSP and thermal safety envelope. Do not bypass secure firmware,
 kernel safety controls, or the approved overclock boundary with ad-hoc register
 writes.
 
-## Read this first
+## Start here
 
-- [Objective and success criteria](docs/objective.md)
-- [A733 hardware facts and evidence classes](docs/hardware/a733.md)
-- [Target-board observations](docs/hardware/orange-pi-zero-3w.md)
-- [Backend bottleneck and implementation plan](docs/architecture/backend-plan.md)
-- [VIP9000 capabilities](docs/npu/vip9000-capabilities.md)
-- [Q1 format and partitioning policy](docs/npu/q1-and-partitioning.md)
-- [Profiling contract](docs/profiling/profiling-contract.md)
-- [Provenance and promotion gates](docs/profiling/provenance-and-gates.md)
-- [Current best and interpretation boundaries](docs/experiments/current-best.md)
-- [E056 LFM2.5 CPU decode screen](docs/experiments/e056-lfm25-a733-cpu-decode.md)
-- [Machine-readable experiment registry](docs/experiments/registry.json)
-- [Registry schema](docs/experiments/schema.json)
-- [Remote branch inventory](docs/experiments/branch-inventory.md)
-- [Migration map](docs/experiments/migration-map.md)
+- [Knowledge base and agent routes](docs/index.md): choose a topic without browsing branches.
+- [Agent workflow](AGENTS.md): evidence classes, reproducibility and safety rules.
+- [Experiment registry](docs/experiments/registry.json) and [captured branch heads](docs/experiments/branch-inventory.md): exact commits and paths, including failed and partial results.
+- [A733 model deployment](docs/npu/a733-model-deployment.md) and [speech experiment map](docs/experiments/speech.md): toolchain, wake word, ASR and TTS.
 
 ## Current interpretation
 
